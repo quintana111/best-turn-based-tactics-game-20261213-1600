@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Tactics — a turn-based tactics game</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="title">EMBERFALL TACTICS</div>
+    <div id="roundInfo">Round 1 — Your turn</div>
+    <div id="objective">Hold the Ember Beacon: stand on it to rally your squad (+1 attack next round)</div>
+  </header>
+  <div id="turnOrder" aria-label="Turn order"></div>
+  <div id="boardWrap">
+    <canvas id="board" width="960" height="640"></canvas>
+    <aside id="panel">
+      <div id="unitCard"><h2>Select a unit</h2><p>Click one of your ember wardens, then click a highlighted tile to move, or an enemy in range to attack.</p></div>
+      <div id="abilityBox"></div>
+      <div id="log"><h2>Battle log</h2><div id="logLines"></div></div>
+      <div id="controls">
+        <button id="endTurn">End Turn (Enter)</button>
+        <button id="restart">Restart (R)</button>
+        <p class="hint">Keys: 1–4 select unit · Tab next unit · Esc deselect · Enter end turn · Q ability · H help</p>
+      </div>
+    </aside>
+  </div>
+  <div id="banner" class="hidden"></div>
+  <div id="help" class="hidden">
+    <h2>How to play</h2>
+    <p>Move each warden once and act once per round, then press End Turn. The raiders answer, then a new round begins.</p>
+    <p>Forest gives +1 defence and −15% to be hit. Rock blocks movement and shots. Ember tiles burn any unit standing on them for 2 damage at the start of its side's turn. Standing on the Beacon rallies your whole squad.</p>
+    <p>Every class has one signature ability (Q) with a 3-round cooldown. Attacking a unit that already acted this round deals +1 damage — punish the exposed.</p>
+    <button id="closeHelp">Close</button>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
